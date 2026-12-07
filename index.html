@@ -312,3 +312,127 @@ document.addEventListener("DOMContentLoaded", function() {
         PKR: { rate: 2.94, symbol: "PKR ", name: "Pakistan (PKR)" },
         NPR: { rate: 1.60, symbol: "NPR ", name: "Nepal (NPR)" },
         MYR: { rate: 0.048, symbol: "RM ", name: "Malaysia (MYR)
+        USD: { rate: 0.0105, symbol: "$", name: "International (USD)" },
+        GBP: { rate: 0.0083, symbol: "£", name: "UK (GBP)" },
+        EUR: { rate: 0.0099, symbol: "€", name: "Europe (EUR)" }
+    };
+
+    const currencySelect = document.getElementById("currencySelect");
+    const serviceSelect = document.getElementById("serviceSelect");
+    const pdfQty = document.getElementById("pdfQty");
+
+    function formatPrice(inr, curr) {
+        const info = RATES[curr] || RATES.INR;
+        if (curr === "INR") return "₹" + inr;
+        const val = inr * info.rate;
+        if (curr === "BDT" || curr === "PKR" || curr === "NPR") return info.symbol + Math.round(val);
+        if (curr === "KWD" || curr === "OMR") return info.symbol + val.toFixed(3);
+        return info.symbol + val.toFixed(2);
+    }
+
+    function refreshUI() {
+        const curr = currencySelect.value;
+        document.querySelectorAll(".price-box").forEach(function(box) {
+            const inr = parseFloat(box.getAttribute("data-inr"));
+            const sub = (inr === 100) ? "Per PDF File (Base: ₹100 INR)" : "Base Price: ₹" + inr + " INR";
+            box.innerHTML = formatPrice(inr, curr) + " <small>" + sub + "</small>";
+        });
+
+        serviceSelect.options[0].text = "Letterhead Design (" + formatPrice(399, curr) + ")";
+        serviceSelect.options[1].text = "Stamp / Seal Design (" + formatPrice(199, curr) + ")";
+        serviceSelect.options[2].text = "PDF Create / Merge (" + formatPrice(100, curr) + " per PDF)";
+        serviceSelect.options[3].text = "PDF Edit / Text Change (" + formatPrice(500, curr) + ")";
+
+        const sVal = serviceSelect.value;
+        const baseInr = parseFloat(serviceSelect.options[serviceSelect.selectedIndex].getAttribute("data-inr"));
+        document.getElementById("pdfQtyGroup").style.display = (sVal === "pdf_create") ? "block" : "none";
+        document.getElementById("demoGroup").style.display = (sVal === "letterhead" || sVal === "stamp") ? "block" : "none";
+
+        const qty = (sVal === "pdf_create") ? Math.max(1, parseInt(pdfQty.value) || 1) : 1;
+        const totalInr = baseInr * qty;
+        const totalFormatted = formatPrice(totalInr, curr);
+
+        document.getElementById("activeCurrencyLabel").textContent = curr;
+        document.getElementById("totalPayDisplay").textContent = totalFormatted;
+        document.getElementById("inrExactNote").textContent = "Base Price: ₹" + totalInr + " INR";
+
+        if (curr === "INR") {
+            document.getElementById("indiaPaySection").style.display = "block";
+            document.getElementById("intlPaySection").style.display = "none";
+        } else {
+            document.getElementById("indiaPaySection").style.display = "none";
+            document.getElementById("intlPaySection").style.display = "block";
+            document.getElementById("intlCountryName").textContent = RATES[curr].name;
+            document.getElementById("intlExactText").textContent = totalFormatted + " (₹" + totalInr + " INR)";
+        }
+    }
+
+    currencySelect.addEventListener("change", refreshUI);
+    serviceSelect.addEventListener("change", refreshUI);
+    pdfQty.addEventListener("input", refreshUI);
+
+    document.querySelectorAll(".btn-select[data-service]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+            serviceSelect.value = this.getAttribute("data-service");
+            refreshUI();
+            document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
+        });
+    });
+
+    document.querySelectorAll(".demo-card").forEach(function(card) {
+        card.addEventListener("click", function() {
+            document.querySelectorAll(".demo-card").forEach(function(c) { c.classList.remove("selected"); });
+            this.classList.add("selected");
+            document.getElementById("selectedDemoInput").value = this.getAttribute("data-demo");
+            serviceSelect.value = this.getAttribute("data-service");
+            refreshUI();
+            document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
+        });
+    });
+
+    document.getElementById("copyUpiBtn").addEventListener("click", function() {
+        navigator.clipboard.writeText("upi2b2.wallet@phonepe");
+        this.textContent = "Copied!";
+        setTimeout(() => { this.textContent = "Copy UPI"; }, 2000);
+    });
+
+    document.getElementById("whatsappSubmitBtn").addEventListener("click", function() {
+        const name = document.getElementById("custName").value.trim();
+        const details = document.getElementById("orderDetails").value.trim();
+        if (!name || !details) {
+            alert("দয়া করে আপনার নাম এবং বিস্তারিত তথ্য লিখুন!");
+            return;
+        }
+        const sVal = serviceSelect.value;
+        const sText = serviceSelect.options[serviceSelect.selectedIndex].text;
+        const biz = document.getElementById("bizName").value.trim() || "N/A";
+        const demo = document.getElementById("selectedDemoInput").value.trim();
+        const txn = document.getElementById("txnId").value.trim() || "Will pay / send screenshot now";
+        const totalPay = document.getElementById("totalPayDisplay").textContent;
+        const baseNote = document.getElementById("inrExactNote").textContent;
+        const curr = currencySelect.value;
+
+        let extra = "";
+        if (sVal === "letterhead" || sVal === "stamp") {
+            extra = "*Selected Demo:* " + demo + "\n*Business Name:* " + biz + "\n";
+        } else if (sVal === "pdf_create") {
+            extra = "*Total PDF Files:* " + pdfQty.value + "\n";
+        }
+
+        const msg = "*NEW ORDER - AI.PLAS*\n------------------------\n" +
+                    "*Service:* " + sText + "\n" + extra +
+                    "*Customer Name:* " + name + "\n" +
+                    "*Currency:* " + curr + "\n" +
+                    "*Payable Amount:* " + totalPay + " (" + baseNote + ")\n" +
+                    "*Payment Ref:* " + txn + "\n------------------------\n" +
+                    "*Details:*\n" + details + "\n------------------------\n" +
+                    "_(Attaching files / payment screenshot below)_";
+
+        window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+    });
+
+    refreshUI();
+});
+</script>
+</body>
+</html>
