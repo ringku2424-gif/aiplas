@@ -16,168 +16,6 @@ header { background:var(--dark); color:#fff; padding:14px 16px; position:sticky;
 .hero h1 { font-size:1.65rem; font-weight:800; margin-bottom:6px; }
 .hero p { max-width:620px; margin:0 auto; color:#cbd5e1; font-size:0.92rem; }
 .container { max-width:1150px; margin:22px auto; padding:0 16px; }
-/* Category Tabs */
-.tab-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:24px; }
-.tab-btn { background:#fff; border:2px solid var(--border); border-radius:12px; padding:14px 12px; text-align:center; cursor:pointer; font-weight:700; font-size:0.92rem; color:var(--dark); transition:0.2s; display:flex; flex-direction:column; align-items:center; gap:4px; }
-.tab-btn small { font-size:0.75rem; font-weight:500; color:var(--muted); }
-.tab-btn.active { background:var(--primary); border-color:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(26,115,232,0.28); }
-.tab-btn.active small { color:#dbeafe; }
-.panel { display:none; animation:fadeIn 0.25s ease; }
-.panel.active { display:block; }
-@keyframes fadeIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
-.sec-head { margin-bottom:14px; border-bottom:2px solid var(--border); padding-bottom:10px; }
-.sec-title { font-size:1.35rem; font-weight:800; color:var(--dark); }
-.sec-sub { font-size:0.86rem; color:var(--muted); }
-.custom-banner { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
-.custom-banner p { font-size:0.88rem; color:#1e3a8a; font-weight:600; }
-.btn-wa-sm { background:var(--wa); color:#fff; text-decoration:none; padding:9px 15px; border-radius:7px; font-weight:700; font-size:0.86rem; display:inline-block; }
-.grid-lh { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; }
-.grid-id { display:grid; grid-template-columns:repeat(auto-fill,minmax(195px,1fr)); gap:18px; }
-.grid-vc { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:18px; }
-.t-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 6px rgba(0,0,0,0.03); }
-.ratio-a4 { aspect-ratio:1/1.414; width:100%; border:1px solid #cbd5e1; border-radius:6px; background:#fff; padding:12px; display:flex; flex-direction:column; justify-content:space-between; margin-bottom:10px; overflow:hidden; }
-.ratio-id { aspect-ratio:54/86; width:100%; max-width:190px; margin:0 auto 10px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; padding:10px; display:flex; flex-direction:column; justify-content:space-between; text-align:center; overflow:hidden; }
-.ratio-vc { aspect-ratio:3.5/2; width:100%; border:1px solid #cbd5e1; border-radius:8px; background:#fff; padding:14px; display:flex; flex-direction:column; justify-content:space-between; margin-bottom:10px; overflow:hidden; }
-.t-meta h4 { font-size:0.98rem; font-weight:700; margin-bottom:3px; }
-.t-meta .cat { font-size:0.75rem; color:var(--muted); margin-bottom:10px; }
-.btn-buy { background:var(--primary); color:#fff; text-decoration:none; display:block; text-align:center; padding:10px; border-radius:8px; font-weight:700; font-size:0.88rem; }
-.single-box { max-width:540px; margin:10px auto 30px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:0 4px 12px rgba(0,0,0,0.04); }
-.single-box h3 { font-size:1.3rem; margin-bottom:8px; }
-.single-box p { font-size:0.9rem; color:var(--muted); margin-bottom:14px; }
-.price-tag { font-size:1.6rem; font-weight:800; color:var(--primary); margin-bottom:14px; }
-.qty-row { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
-.qty-row input { width:100px; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; font-weight:700; }
-.btn-wa-full { background:var(--wa); color:#fff; border:none; padding:13px; border-radius:8px; width:100%; font-weight:800; font-size:0.96rem; cursor:pointer; text-decoration:none; display:block; text-align:center; }
-footer { background:var(--dark); color:#94a3b8; text-align:center; padding:24px 16px; font-size:0.85rem; margin-top:40px; }
-</style>
-</head>
-<body>
-<header><div class="nav"><a href="#" class="brand">AI<span>.</span>PLAS</a><span style="font-size:0.82rem;color:#cbd5e1;">Editable Word & PDF Hub</span></div></header>
-<section class="hero">
-<h1>Select a Category Below</h1>
-<p>Tap any category to view ready-to-download Editable Word templates or direct PDF services.</p>
-</section>
-<div class="container">
-<div class="tab-bar">
-<div class="tab-bar">
-<button type="button" class="tab-btn active" style="justify-content:center;" onclick="openTab('tab-lh', this)">📄 Letterhead</button>
-<button type="button" class="tab-btn" style="justify-content:center;" onclick="openTab('tab-id', this)">🪪 Employee / Office ID</button>
-<button type="button" class="tab-btn" style="justify-content:center;" onclick="openTab('tab-vc', this)">💳 Visiting Card</button>
-<button type="button" class="tab-btn" style="justify-content:center;" onclick="openTab('tab-pconv', this)">📝 PDF to Editable<small>₹99 Per Page (Direct)</small></button>
-<button type="button" class="tab-btn" style="justify-content:center;" onclick="openTab('tab-pedit', this)">✏️ PDF Edit / Change<small>₹499 (Direct WhatsApp)</small></button>
-</div>
-<!-- PANEL 1: LETTERHEAD -->
-<div id="tab-lh" class="panel active">
-<div class="sec-head"><h2 class="sec-title">Letterhead Templates (A4 Size — Editable Word)</h2><p class="sec-sub">Company, Business, Construction, Studio, School, Hospital, Office & Personal</p></div>
-<div class="custom-banner">
-<p>Want us to design or edit your custom Letterhead? <strong>Custom Design Fee: ₹499</strong></p>
-<a href="https://wa.me/916913601102?text=Hello%20AI.PLAS,%20I%20want%20Custom%20Letterhead%20Design%20(%E2%82%B9499)." class="btn-wa-sm">📲 Order Custom Design on WhatsApp (₹499)</a>
-</div>
-<div class="grid-lh" id="lhList"></div>
-</div>
-
-<!-- PANEL 2: EMPLOYEE / OFFICE ID CARD -->
-<div id="tab-id" class="panel">
-<div class="sec-head"><h2 class="sec-title">Employee / Office ID Card Templates (CR80 Vertical — Word)</h2><p class="sec-sub">Corporate Staff, Office, School, Hospital, Factory & Security ID Cards</p></div>
-<div class="custom-banner">
-<p>Want us to create your Employee / Office ID Cards with photo & details? <strong>Custom Design Fee: ₹199</strong></p>
-<a href="https://wa.me/916913601102?text=Hello%20AI.PLAS,%20I%20want%20Custom%20Employee%20/%20Office%20ID%20Card%20Design%20(%E2%82%B9199)." class="btn-wa-sm">📲 Order Custom ID Card on WhatsApp (₹199)</a>
-</div>
-<div class="grid-id" id="idList"></div>
-</div>
-
-<!-- PANEL 3: VISITING CARD -->
-<div id="tab-vc" class="panel">
-<div class="sec-head"><h2 class="sec-title">Visiting Card Templates (3.5" × 2" — Editable Word)</h2><p class="sec-sub">Business, Shop, Construction, Doctor, Studio & Personal Visiting Cards</p></div>
-<div class="custom-banner">
-<p>Want us to design a custom Visiting Card for you? <strong>Custom Design Fee: ₹399</strong></p>
-<a href="https://wa.me/916913601102?text=Hello%20AI.PLAS,%20I%20want%20Custom%20Visiting%20Card%20Design%20(%E2%82%B9399)." class="btn-wa-sm">📲 Order Custom Visiting Card on WhatsApp (₹399)</a>
-</div>
-<div class="grid-vc" id="vcList"></div>
-</div>
-
-<!-- PANEL 4: PDF TO EDITABLE FORMAT (DIRECT) -->
-<div id="tab-pconv" class="panel">
-<div class="single-box">
-<h3>PDF to Editable Format (MS Word / Excel)</h3>
-<p>Convert any scanned or locked PDF file into a clean, 100% editable Word or Excel document.</p>
-<div class="price-tag" id="pdfConvPrice">₹99 <small style="font-size:0.85rem;color:#64748b;">(₹99 per page)</small></div>
-<div class="qty-row"><label><strong>Enter Number of Pages:</strong></label><input type="number" id="pageQty" value="1" min="1" max="500" oninput="calcPdf()"></div>
-<button type="button" class="btn-wa-full" onclick="sendPdfConvert()">📲 Send PDF on WhatsApp to Convert</button>
-</div>
-</div>
-
-<!-- PANEL 5: PDF EDIT / TEXT CHANGE / ADD (DIRECT) -->
-<div id="tab-pedit" class="panel">
-<div class="single-box">
-<h3>PDF Edit / Text Change / Add</h3>
-<p>Modify text, update dates, names, numbers, or add/remove any details in your existing PDF file accurately.</p>
-<div class="price-tag">₹499 <small style="font-size:0.85rem;color:#64748b;">(Complete PDF Editing)</small></div>
-<p style="color:#0f172a;font-size:0.86rem;">Tap below to directly contact on WhatsApp and share your PDF file & required changes.</p>
-<a href="https://wa.me/916913601102?text=Hello%20AI.PLAS,%20I%20need%20PDF%20Edit%20/%20Text%20Change%20/%20Add%20service%20(%E2%82%B9499)." class="btn-wa-full">📲 Contact Directly on WhatsApp (₹499)</a>
-</div>
-</div>
-</div>
-<footer><strong>AI.PLAS</strong> &bull; WhatsApp Support: +91 69136 01102</footer>
-<script>
-// === ADD NEW TEMPLATES HERE ANYTIME ===
-var LETTERHEADS = [
-  { name:"Corporate Blue Letterhead", cat:"Company / Business", color:"#1e3a8a", accent:"#f59e0b", link:"https://rzp.io/rzp/fWcUPm6" },
-  { name:"Construction & Builders", cat:"Construction / Contractor", color:"#b45309", accent:"#1e293b", link:"https://rzp.io/rzp/fWcUPm6" },
-  { name:"School & Academy A4", cat:"School / Institute", color:"#0f766e", accent:"#eab308", link:"https://rzp.io/rzp/fWcUPm6" },
-  { name:"Studio & Creative Agency", cat:"Studio / Photography", color:"#6d28d9", accent:"#ec4899", link:"https://rzp.io/rzp/fWcUPm6" },
-  { name:"Office & Personal Executive", cat:"Office / Personal", color:"#334155", accent:"#0284c7", link:"https://rzp.io/rzp/fWcUPm6" }
-];
-
-var ID_CARDS = [
-  { name:"Corporate Office Staff ID", cat:"Company / Office", color:"#1d4ed8", link:"https://rzp.io/rzp/lMWmz8sw" },
-  { name:"School Student & Teacher ID", cat:"School / College", color:"#047857", link:"https://rzp.io/rzp/lMWmz8sw" },
-  { name:"Hospital & Clinic Staff ID", cat:"Medical / Clinic", color:"#0369a1", link:"https://rzp.io/rzp/lMWmz8sw" },
-  { name:"Construction & Site Worker ID", cat:"Construction / Agency", color:"#c2410c", link:"https://rzp.io/rzp/lMWmz8sw" }
-];
-
-var VISITING_CARDS = [
-  { name:"Modern Business Card", cat:"Company / Shop", color:"#0f172a", accent:"#f59e0b", link:"https://rzp.io/rzp/QR2WrBoN" },
-  { name:"Construction & Civil Card", cat:"Builders / Hardware", color:"#9a3412", accent:"#fbbf24", link:"https://rzp.io/rzp/QR2WrBoN" },
-  { name:"Studio & Digital Service Card", cat:"Studio / CSC / Online", color:"#4338ca", accent:"#38bdf8", link:"https://rzp.io/rzp/QR2WrBoN" },
-  { name:"Medical & Personal Card", cat:"Doctor / Advocate / Personal", color:"#0f766e", accent:"#2dd4bf", link:"https://rzp.io/rzp/QR2WrBoN" }
-];
-
-function openTab(panelId, btn) {
-  var panels = document.querySelectorAll(".panel");
-  for (var i = 0; i < panels.length; i++) panels[i].classList.remove("active");
-  var btns = document.querySelectorAll(".tab-btn");
-  for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
-  document.getElementById(panelId).classList.add("active");
-  btn.classList.add("active");
-}
-
-function renderAll() {
-  var lhHtml = "";
-  LETTERHEADS.forEach(function(t) {
-    lhHtml += '<div class="t-card"><div class="ratio-a4" style="border-top:7px solid '+t.color+';border-bottom:5px solid '+t.accent+';">' +
-      '<div style="font-size:0.65rem;"><strong style="color:'+t.color+';font-size:0.75rem;">YOUR COMPANY / ORG</strong><br><span style="color:#64748b;">Address | Phone | Email</span></div>' +
-      '<div style="text-align:center;color:#cbd5e1;font-size:0.7rem;font-weight:700;">[ A4 EDITABLE WORD ]</div>' +
-      '<div style="font-size:0.6rem;color:'+t.color+';border-top:1px solid #e2e8f0;padding-top:4px;">www.yourwebsite.com</div></div>' +
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI.PLAS | Editable Templates & PDF Services</title>
-<style>
-:root { --primary:#1a73e8; --dark:#0f172a; --accent:#f59e0b; --wa:#25D366; --bg:#f8fafc; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; }
-* { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
-body { background:var(--bg); color:var(--text); line-height:1.5; }
-header { background:var(--dark); color:#fff; padding:14px 16px; position:sticky; top:0; z-index:99; }
-.nav { max-width:1150px; margin:auto; display:flex; justify-content:space-between; align-items:center; }
-.brand { font-size:1.45rem; font-weight:800; color:#fff; text-decoration:none; }
-.brand span { color:var(--accent); }
-.hero { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:32px 16px; text-align:center; }
-.hero h1 { font-size:1.65rem; font-weight:800; margin-bottom:6px; }
-.hero p { max-width:620px; margin:0 auto; color:#cbd5e1; font-size:0.92rem; }
-.container { max-width:1150px; margin:22px auto; padding:0 16px; }
-/* Exact Tab Bar Design from Screenshot */
 .tab-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:24px; }
 .tab-btn { background:#fff; border:2px solid var(--border); border-radius:14px; padding:18px 12px; text-align:center; cursor:pointer; font-weight:800; font-size:0.98rem; color:var(--dark); transition:0.2s; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:84px; }
 .tab-btn small { font-size:0.78rem; font-weight:500; color:var(--muted); }
@@ -226,6 +64,7 @@ footer { background:var(--dark); color:#94a3b8; text-align:center; padding:24px 
 <button type="button" class="tab-btn" onclick="openTab('tab-pconv', this)">📝 PDF to Editable<small>₹99 Per Page (Direct)</small></button>
 <button type="button" class="tab-btn" onclick="openTab('tab-pedit', this)">✏️ PDF Edit / Change<small>₹499 (Direct WhatsApp)</small></button>
 </div>
+
 <!-- PANEL 1: LETTERHEAD -->
 <div id="tab-lh" class="panel active">
 <div class="sec-head"><h2 class="sec-title">Letterhead Templates (A4 Size — Editable Word)</h2><p class="sec-sub">Company, Business, Construction, Studio, School, Hospital, Office & Personal</p></div>
@@ -279,6 +118,7 @@ footer { background:var(--dark); color:#94a3b8; text-align:center; padding:24px 
 </div>
 </div>
 <footer><strong>AI.PLAS</strong> &bull; WhatsApp Support: +91 69136 01102</footer>
+
 <script>
 // === ADD NEW TEMPLATES HERE ANYTIME ===
 var LETTERHEADS = [
