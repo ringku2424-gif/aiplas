@@ -12,7 +12,7 @@ header { background:var(--dark); color:#fff; padding:14px 16px; position:sticky;
 .nav { max-width:1100px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:10px; }
 .brand { font-size:1.45rem; font-weight:800; color:#fff; text-decoration:none; }
 .brand span { color:var(--accent); }
-.curr-box { background:#1e293b; color:#fff; border:1px solid #475569; border-radius:8px; padding:7px 12px; font-size:0.85rem; font-weight:700; cursor:pointer; }
+.loc-badge { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:5px 11px; border-radius:20px; font-size:0.78rem; font-weight:700; }
 .hero { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:32px 16px; text-align:center; }
 .hero h1 { font-size:1.65rem; font-weight:800; margin-bottom:6px; }
 .hero p { max-width:620px; margin:0 auto; color:#cbd5e1; font-size:0.92rem; }
@@ -50,13 +50,7 @@ footer { background:var(--dark); color:#94a3b8; text-align:center; padding:24px 
 <header>
   <div class="nav">
     <a href="#" class="brand">AI<span>.</span>PLAS</a>
-    <select id="currSelect" class="curr-box" onchange="changeCurrency()">
-      <option value="INR">🇮🇳 INR (₹)</option>
-      <option value="USD">🇺🇸 USD ($)</option>
-      <option value="EUR">🇪🇺 EUR (€)</option>
-      <option value="GBP">🇬🇧 GBP (£)</option>
-      <option value="AED">🇦🇪 AED</option>
-    </select>
+    <span id="locBadge" class="loc-badge">🌍 Local Currency: INR (₹)</span>
   </div>
 </header>
 
@@ -98,7 +92,7 @@ footer { background:var(--dark); color:#94a3b8; text-align:center; padding:24px 
   </div>
 </div>
 
-<footer><strong>AI.PLAS</strong> &bull; International Cards Accepted &bull; WhatsApp: +91 69136 01102</footer>
+<footer><strong>AI.PLAS</strong> &bull; Worldwide Cards Accepted &bull; WhatsApp: +91 69136 01102</footer>
 
 <script>
 // === নতুন লেটারহেড যোগ করতে নিচে শুধু ১টি লাইন কপি করে বসান ===
@@ -106,28 +100,56 @@ var LETTERHEADS = [
   { name:"AI.PLAS Navy & Gold Corporate", cat:"Company / Business / Office (A4 .docx)", img:"IMG-20261211-WA0044.jpg", link:"https://rzp.io/rzp/fWcUPm6" }
 ];
 
-var RATES = {
-  INR: { p299:"₹299", p499:"₹499" },
-  USD: { p299:"$3.99", p499:"$5.99" },
-  EUR: { p299:"€3.49", p499:"€5.49" },
-  GBP: { p299:"£2.99", p499:"£4.99" },
-  AED: { p299:"AED 14", p499:"AED 22" }
-};
+var p299Text = "₹299";
+var p499Text = "₹499";
 
-var currentCurr = "INR";
+function formatLocal(amountInr, rate, currCode) {
+  var val = amountInr * rate;
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency: currCode,
+      maximumFractionDigits: val >= 50 ? 0 : 2
+    }).format(val);
+  } catch (e) {
+    return currCode + " " + (val >= 50 ? Math.round(val) : val.toFixed(2));
+  }
+}
 
-function changeCurrency() {
-  currentCurr = document.getElementById("currSelect").value;
-  var r = RATES[currentCurr];
-  document.getElementById("tabLhPrice").innerText = "Ready Templates (" + r.p299 + ") & Custom (" + r.p499 + ")";
-  document.getElementById("tabPdfPrice").innerText = r.p499 + " (Direct WhatsApp)";
-  document.getElementById("customLhPrice").innerText = r.p499;
-  document.getElementById("customLhBtnPrice").innerText = r.p499;
-  document.getElementById("pdfBoxPrice").innerText = r.p499;
-  document.getElementById("pdfBtnPrice").innerText = r.p499;
-  document.getElementById("customLhWa").href = "https://wa.me/916913601102?text=" + encodeURIComponent("Hello AI.PLAS, I want Custom Letterhead Design (" + r.p499 + ").");
-  document.getElementById("pdfWaBtn").href = "https://wa.me/916913601102?text=" + encodeURIComponent("Hello AI.PLAS, I need PDF Edit / Text Change / Remove / Add service (" + r.p499 + ").");
+function updatePricesUI(currCode, countryName) {
+  document.getElementById("locBadge").innerText = "🌍 " + countryName + " (" + currCode + ")";
+  document.getElementById("tabLhPrice").innerText = "Ready Templates (" + p299Text + ") & Custom (" + p499Text + ")";
+  document.getElementById("tabPdfPrice").innerText = p499Text + " (Direct WhatsApp)";
+  document.getElementById("customLhPrice").innerText = p499Text;
+  document.getElementById("customLhBtnPrice").innerText = p499Text;
+  document.getElementById("pdfBoxPrice").innerText = p499Text;
+  document.getElementById("pdfBtnPrice").innerText = p499Text;
+  document.getElementById("customLhWa").href = "https://wa.me/916913601102?text=" + encodeURIComponent("Hello AI.PLAS, I want Custom Letterhead Design (" + p499Text + ").");
+  document.getElementById("pdfWaBtn").href = "https://wa.me/916913601102?text=" + encodeURIComponent("Hello AI.PLAS, I need PDF Edit / Text Change / Remove / Add service (" + p499Text + ").");
   renderLetterheads();
+}
+
+function autoDetectVisitorCurrency() {
+  fetch("https://ipapi.co/json/")
+    .then(function(res) { return res.json(); })
+    .then(function(loc) {
+      var curr = (loc && loc.currency) ? loc.currency.toUpperCase() : "INR";
+      var country = (loc && loc.country_name) ? loc.country_name : "India";
+      if (curr === "INR") {
+        updatePricesUI("INR", "India");
+        return;
+      }
+      fetch("https://open.er-api.com/v6/latest/INR")
+        .then(function(r) { return r.json(); })
+        .then(function(fx) {
+          var rate = fx && fx.rates && fx.rates[curr];
+          if (rate) {
+            p299Text = formatLocal(299, rate, curr);
+            p499Text = formatLocal(499, rate, curr);
+            updatePricesUI(curr, country);
+          }
+        }).catch(function(){});
+    }).catch(function(){});
 }
 
 function openTab(panelId, btn) {
@@ -140,7 +162,6 @@ function openTab(panelId, btn) {
 }
 
 function renderLetterheads() {
-  var r = RATES[currentCurr];
   var wm = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:0.75rem;font-weight:900;color:rgba(15,23,42,0.22);transform:rotate(-28deg);pointer-events:none;z-index:5;text-shadow:0 0 2px #fff;">AI.PLAS PREVIEW • DO NOT COPY</div><div style="position:absolute;inset:0;z-index:6;" oncontextmenu="return false;"></div>';
   var lhHtml = "";
 
@@ -148,7 +169,7 @@ function renderLetterheads() {
     lhHtml += '<div class="t-card">' +
       '<div class="ratio-a4"><img src="'+t.img+'" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;">'+wm+'</div>' +
       '<div class="t-meta"><h4>'+t.name+'</h4><div class="cat">'+t.cat+'</div>' +
-      '<a href="'+t.link+'" target="_blank" class="btn-buy">🔒 Pay '+r.p299+' & Download (.docx)</a></div></div>';
+      '<a href="'+t.link+'" target="_blank" class="btn-buy">🔒 Pay '+p299Text+' & Download (.docx)</a></div></div>';
   });
 
   document.getElementById("lhList").innerHTML = lhHtml;
@@ -165,6 +186,7 @@ document.addEventListener("keydown", function(e) {
 });
 
 renderLetterheads();
+autoDetectVisitorCurrency();
 </script>
 </body>
 </html>
